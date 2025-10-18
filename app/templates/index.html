@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eCourts Cause List Explorer</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/main.css') }}">
+    <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
+    <script defer src="{{ url_for('static', path='/js/app.js') }}"></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <div>
+                <h1>eCourts Cause List Explorer</h1>
+                <p class="subtitle">
+                    Real-time lookup of Indian district court cause lists with instant PDF downloads.
+                </p>
+            </div>
+            <div class="badge">MVP</div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="panel">
+            <h2 class="panel-title">Search Parameters</h2>
+            <form id="searchForm" class="grid">
+                <div class="form-group">
+                    <label for="stateSelect">State / UT <span class="required">*</span></label>
+                    <select id="stateSelect" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="districtSelect">District <span class="required">*</span></label>
+                    <select id="districtSelect" required disabled></select>
+                </div>
+                <div class="form-group">
+                    <label for="complexSelect">Court Complex <span class="required">*</span></label>
+                    <select id="complexSelect" required disabled></select>
+                </div>
+                <div class="form-group hidden" id="establishmentGroup">
+                    <label for="establishmentSelect">Court Establishment <span class="required">*</span></label>
+                    <select id="establishmentSelect" disabled></select>
+                </div>
+                <div class="form-group">
+                    <label for="courtSelect">Court / Bench <span class="required">*</span></label>
+                    <select id="courtSelect" required disabled></select>
+                    <small id="courtsSummary" class="hint"></small>
+                </div>
+                <div class="form-group">
+                    <label for="causeDate">Cause List Date <span class="required">*</span></label>
+                    <input type="date" id="causeDate" required>
+                    <small class="hint">Allowed range: past 7 days &amp; up to 30 days ahead.</small>
+                </div>
+                <fieldset class="form-group">
+                    <legend>List Type</legend>
+                    <div class="switch-group">
+                        <label><input type="radio" name="listType" value="civ" checked> Civil</label>
+                        <label><input type="radio" name="listType" value="cri"> Criminal</label>
+                    </div>
+                </fieldset>
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" id="includeAllCourts">
+                        Download sequentially for every court in this complex
+                    </label>
+                    <small class="hint">
+                        The portal refreshes its captcha after each download. We'll guide you through the remaining courts.
+                    </small>
+                </div>
+                <div class="form-group captcha-group">
+                    <label for="captchaInput">Captcha <span class="required">*</span></label>
+                    <div class="captcha-wrapper">
+                        <img id="captchaImage" alt="Captcha code" />
+                        <button type="button" id="refreshCaptchaBtn" class="secondary">Refresh</button>
+                    </div>
+                    <input type="text" id="captchaInput" maxlength="6" autocomplete="off" placeholder="Enter the code shown" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="downloadSingleBtn" class="primary">
+                        Download for Selected Court
+                    </button>
+                    <button type="button" id="downloadAllBtn" class="ghost">
+                        Start Complex-wide Download
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2 class="panel-title">Status &amp; Results</h2>
+            <div id="flashMessage" role="status" aria-live="polite"></div>
+            <div id="progressSummary"></div>
+            <div id="resultsPanel" class="results hidden">
+                <h3>Available PDFs</h3>
+                <ul id="pdfList"></ul>
+                <div id="rawHtmlContainer" class="raw-html hidden">
+                    <h3>Raw Response</h3>
+                    <div id="rawHtml"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>
+                This prototype uses publicly available endpoints from <a href="https://services.ecourts.gov.in/ecourtindia_v6/?p=cause_list/" target="_blank" rel="noopener noreferrer">eCourts</a>.
+                Captcha solving remains a manual step by design.
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
